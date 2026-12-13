@@ -59,6 +59,12 @@
 			color: #92538B;
 			margin-bottom: 12px;
 			border: 1px solid #C193BC;
+		}input[type="email"] {
+			width: 98%;
+			font: 14pt/1.4em Questrial, sans-serif;
+			color: #92538B;
+			margin-bottom: 12px;
+			border: 1px solid #C193BC;
 		}textarea {
 			width: 98%;
 			height: 48px;
@@ -176,8 +182,7 @@
 		const submitBtn = document.querySelector('input[type="submit"]');
 
 submitBtn.addEventListener("click", (event) => {
-  // Optional: remove event.preventDefault() once you connect a real backend
-  event.preventDefault();
+  
 
   submitBtn.animate(
     [
