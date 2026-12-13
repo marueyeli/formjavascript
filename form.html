@@ -178,26 +178,28 @@
 		<footer> JavaScript built with assistance from Gemini </footer>
 	</div>
 
-	<script> 
+	<script>
+	document.addEventListener("DOMContentLoaded", () => {
 		const submitBtn = document.querySelector('input[type="submit"]');
 
-submitBtn.addEventListener("click", (event) => {
-  
+		submitBtn.addEventListener("click", (event) => {
+			
 
-  submitBtn.animate(
-    [
-      { transform: "translateY(0) scale(1)" },
-      { transform: "translateY(-12px) scale(1.06)", offset: 0.3 },
-      { transform: "translateY(0) scale(0.96)", offset: 0.55 },
-      { transform: "translateY(-5px) scale(1.02)", offset: 0.78 },
-      { transform: "translateY(0) scale(1)" }
-    ],
-    {
-      duration: 500,
-      easing: "ease-out"
-    }
-  );
-});
-	</script>
+			submitBtn.animate(
+				[
+					{ transform: "translateY(0) scale(1)" },
+					{ transform: "translateY(-12px) scale(1.06)", offset: 0.3 },
+					{ transform: "translateY(0) scale(0.96)", offset: 0.55 },
+					{ transform: "translateY(-5px) scale(1.02)", offset: 0.78 },
+					{ transform: "translateY(0) scale(1)" }
+				],
+				{
+					duration: 500,
+					easing: "ease-out"
+				}
+			);
+		});
+	});
+</script>
 </body>
 </html>
