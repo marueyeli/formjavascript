@@ -12,23 +12,19 @@
 		* {
 			margin: 0;
 			padding: 0;
-		} 
-		@font-face {
+		}@font-face {
 			font-family: Questrial;
 			src: url("Questrial-Regular.ttf");
-		} 
-		h1 {
+		} h1 {
 			font: 36pt/1.4em "Questrial", sans-serif;
 			color: #92538B;
 			margin-left: 260px;
-		} 
-		header {
+		} header {
 			width: 1080px;
 			max-width: 98%;
 			display: flex;
 			justify-content: space-between;
-		} 
-		.cloudright-png {
+		}.cloudright-png {
 			margin: 30px 0 0 0;
 			height: auto;
 			width: 400px;
@@ -40,15 +36,13 @@
 			animation-fill-mode: forwards;
 			animation-timing-function: linear;
 			animation-iteration-count: 1;
-		} 
-		#alignment {
+		}#alignment {
 			width: 1080px;
 			max-width: 98%;
 			height: auto;
 			margin: 0 auto 72px auto;
 			padding: 0;
-		} 
-		form {
+		}form {
 			box-sizing: border-box;
 			width: 100%;
 			max-width: 562px;
@@ -59,22 +53,19 @@
 			color: #92538B;
 			padding: 24px;
 			border-radius: 12px;
-		} 
-		input[type="text"] {
+		}input[type="text"] {
 			width: 98%;
 			font: 14pt/1.4em Questrial, sans-serif;
 			color: #92538B;
 			margin-bottom: 12px;
 			border: 1px solid #C193BC;
-		} 
-		textarea {
+		}textarea {
 			width: 98%;
 			height: 48px;
 			font: 14pt/1.4em Questrial, sans-serif;
 			color: #92538B;
 			border: 1px solid #C193BC;
-		} 
-		input[type="submit"] {
+		}input[type="submit"] {
 			width: 110px;
 			height: 45px;
 			display: block;
@@ -85,8 +76,7 @@
 			color: #F3EAF1;
 			font: 14pt/1.4em Questrial, sans-serif;
 			cursor: pointer;
-		} 
-		li {
+		}li {
 			width: 110px;
 			height: 35px;
 			border-radius: 6px;
@@ -95,69 +85,57 @@
 			font: 14pt/1.8em Questrial, sans-serif;
 			margin: 30px auto 0 30px;
 			display: block;
-		} 
-		@keyframes FadeRightIn {
+		}@keyframes FadeRightIn {
 			0% {
 				transform: translateX(-1000px);
 			}
 			100% {
 				transform: translateX(30px);
 			}
-		} 
-		a li {
+		}a li {
 			color: #92538B;
 			border: 1px solid transparent;
-		} 
-		a li:hover {
+		}a li:hover {
 			border: 1px solid #C193BC;
 			width: 110px;
 			height: 35px;
 			margin: 30px auto 0 30px;
-		} 
-		a {
+		}a {
 			text-decoration: none;
-		}
-
 		
-		@media (max-width: 1080px) {
+		}@media (max-width: 1080px) {
 			h1 {
 				margin-left: clamp(0px, 16vw, 260px);
-			}
-			.cloudright-png {
+			}.cloudright-png {
 				width: 45%;
 				max-width: 350px;
 			}
-	} footer {
+		} footer {
 			text-align: center;
 			font: 11pt/1.4em Questrial, sans-serif;
 			color: #92538B;
 			margin-top: 24px;
 			opacity: 0.8;	
-	}
-
-		@media (max-width: 768px) {
+	
+		}@media (max-width: 768px) {
 			header {
 				flex-direction: column;
 				align-items: center;
-			}
-			li, a li:hover {
+			}li, a li:hover {
 				margin: 20px auto 0 auto;
-			}
-			.cloudright-png {
+			}.cloudright-png {
 				float: none;
 				width: 100%;
 				max-width: 280px;
 				margin: 16px auto 0 auto;
-			}
-			@keyframes FadeRightIn {
+			}@keyframes FadeRightIn {
 				0% {
 					transform: translateX(-100%);
 				}
 				100% {
 					transform: translateX(0);
 				}
-			}
-			h1 {
+			} h1 {
 				font-size: 24pt;
 				margin-left: 0;
 				text-align: center;
@@ -177,13 +155,16 @@
 	
 		<h1>Contact Me</h1>
 		
-		<form action="#" method="post">
+		<form action="https://formsubmit.co/your@email.com" method="post">
 			<label>First name</label><br/>
 			<input type="text" /><br/>
+			
 			<label>Last name</label><br/>
 			<input type="text" /><br/>
+			
 			<label>Email</label><br/>
-			<input type="text" /><br/>
+			<input type="email" name="email" /><br/>
+			
 			<label>Message</label><br/>
 			<textarea></textarea><br/>
 			<input type="submit" />
@@ -191,27 +172,27 @@
 		<footer> JavaScript built with assistance from Gemini </footer>
 	</div>
 
-	<script>
-		document.addEventListener("DOMContentLoaded", () => {
-			const form = document.querySelector("form");
-			const submitBtn = document.querySelector('input[type="submit"]');
+	<script> 
+		const submitBtn = document.querySelector('input[type="submit"]');
 
-			const resizeObserver = new ResizeObserver((entries) => {
-				for (const entry of entries) {
-					const width = entry.borderBoxSize?.[0]?.inlineSize ?? entry.target.offsetWidth;
-					if (width < 480) {
-						form.style.padding = "16px";
-						submitBtn.style.width = "100%";
-					} else {
-						form.style.padding = "24px";
-						submitBtn.style.width = "110px";
-					}
-				}
-			});
+submitBtn.addEventListener("click", (event) => {
+  // Optional: remove event.preventDefault() once you connect a real backend
+  event.preventDefault();
 
-			resizeObserver.observe(form);
-		});
+  submitBtn.animate(
+    [
+      { transform: "translateY(0) scale(1)" },
+      { transform: "translateY(-12px) scale(1.06)", offset: 0.3 },
+      { transform: "translateY(0) scale(0.96)", offset: 0.55 },
+      { transform: "translateY(-5px) scale(1.02)", offset: 0.78 },
+      { transform: "translateY(0) scale(1)" }
+    ],
+    {
+      duration: 500,
+      easing: "ease-out"
+    }
+  );
+});
 	</script>
-	
 </body>
 </html>
